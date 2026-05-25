@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>النظام الذكي للقبول الجامعي</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <header class="bg-white shadow-sm border-b border-gray-100 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <span class="text-2xl">🎓</span>
+                <span class="text-xl font-bold text-blue-950 tracking-tight">مستشارك الجامعي</span>
+            </div>
+            <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-gray-600">
+                <a href="#" class="text-blue-600 border-b-2 border-blue-600 pb-1">الرئيسية</a>
+                <a href="#" class="hover:text-blue-600 transition">المميزات الذكية</a>
+                <a href="#" class="hover:text-blue-600 transition">بوابة التقديم</a>
+            </nav>
+            <div class="flex items-center gap-4">
+                <a href="#" class="text-sm font-semibold text-gray-600 hover:text-blue-600">تسجيل الدخول</a>
+                <a href="#" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-bold shadow-sm transition">ابدأ تقديمك الآن</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="relative bg-gradient-to-br from-blue-900 via-indigo-900 to-slate-900 text-white overflow-hidden py-20 px-4 sm:px-6 lg:px-8">
+        <div class="relative max-w-5xl mx-auto text-center z-10">
+            <span class="inline-block bg-blue-500/20 text-blue-300 border border-blue-500/30 px-3 py-1 rounded-full text-xs font-semibold mb-6">مدعوم بالذكاء الاصطناعي</span>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-none mb-6">
+                مستقبلك الأكاديمي يبدأ بضغطة زر واحدة
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-300 max-w-3xl mx-auto mb-10 leading-relaxed">
+                نظامنا الذكي يحلل مؤهلاتك، يقترح عليك التخصصات الأنسب لشغفك، ويدقق ملفاتك تلقائياً لضمان أعلى فرصة قبول.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                <button class="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white font-bold px-8 py-4 rounded-xl shadow-lg hover:shadow-blue-500/20 transition transform hover:-translate-y-0.5">
+                    تحليل بالذكاء الاصطناعي
+                </button>
+            </div>
+        </div>
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(59,130,246,0.1),transparent)] pointer-events-none"></div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold text-gray-900 mb-3">نتائج الفرز والتدقيق الآلي</h2>
+            <p class="text-gray-500 max-w-2xl mx-auto">هذه اللوحة تعرض حالة الطلبات الحالية والبرامج الأكاديمية التي تم تخصيصها للمتقدمين بناءً على معايير القبول الذكية.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-right border-collapse">
+                    <thead>
+                        <tr class="bg-gray-50 text-gray-600 text-sm font-bold border-b border-gray-100 text-center">
+                            <th class="px-6 py-4">رقم الطالب</th>
+                            <th class="px-6 py-4">اسم المتقدم</th>
+                            <th class="px-6 py-4">المعدل الموزون</th>
+                            <th class="px-6 py-4">البرنامج المخصص</th>
+                            <th class="px-6 py-4">حالة القبول الآلي</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admission-rows">
+                        <tr class="text-center text-gray-400">
+                            <td colspan="5" class="px-6 py-10">جاري تحميل بيانات الفرز والقبول من السيرفر...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-white border-t border-gray-100 py-6 text-center text-sm text-gray-400">
+        <p>© 2026 النظام الذكي لإدارة القبول الجامعي. جميع الحقوق محفوظة.</p>
+    </footer>
+<scrip
+<script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // استدعاء البيانات من السيرفر المحلي الشغال لـ FastAPI
+            fetch('http://127.0.0.1:8000/admission/results/')
+                .then(response => response.json())
+                .then(data => {
+                    const tableBody = document.getElementById('admission-rows');
+                    if (tableBody && data) {
+                        tableBody.innerHTML = ''; // تنظيف الجدول
+
+                        // بناء الأسطر بتنسيق قوي ومضمون الظهور
+                        data.results.forEach(student => {
+                            const row = 
+                                <tr style="background-color: #ffffff; border-bottom: 2px solid #e2e8f0; text-align: center; color: #1e293b;">
+                                    <td style="padding: 16px; border: 1px solid #cbd5e1; font-family: monospace;">${student.student_id}</td>
+                                    <td style="padding: 16px; border: 1px solid #cbd5e1; font-weight: bold; color: #0f172a;">${student.student_name}</td>
+                                    <td style="padding: 16px; border: 1px solid #cbd5e1; color: #2563eb; font-weight: 600;">${student.grade}%</td>
+                                    <td style="padding: 16px; border: 1px solid #cbd5e1; font-weight: 500;">${student.allocated_program}</td>
+                                    <td style="padding: 16px; border: 1px solid #cbd5e1;">
+                                        <span style="padding: 4px 12px; background-color: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; border-radius: 9999px; font-size: 12px; font-weight: bold; display: inline-block;">
+                                            ● ${student.status}
+                                        </span>
+                                    </td>
+                                </tr>
+                            ;
+                            tableBody.innerHTML += row;
+                        });
+                    }
+                })
+                .catch(error => {
+                    console.error('خطأ في جلب البيانات:', error);
+                });
+        });
+    </script>
+
+</body>
+</html>
+<script>document.querySelectorAll('nav a, header a, a').forEach(anchor => { anchor.addEventListener('click', function(e) { e.preventDefault(); window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }); }); });</script>
+<script>
+document.querySelectorAll('button, a').forEach(el => {
+    if(el.textContent.includes('تحليل')) {
+        el.addEventListener('click', function(e) {
+            e.preventDefault();
+            el.innerHTML = '⏳ جاري التحليل بالذكاء الاصطناعي...';
+            el.style.opacity = '0.7';
+            
+            setTimeout(() => {
+                el.innerHTML = '✨ تم التحليل بنجاح!';
+                el.style.opacity = '1';
+                window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+            }, 2000);
+        });
+    }
+});
+</script>
+<div id="loginModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); z-index:9999; justify-content:center; align-items:center;">
+    <div style="background:white; padding:30px; border-radius:12px; width:350px; text-align:right; direction:rtl; font-family:sans-serif;">
+        <h3 style="margin-top:0; color:#1e3a8a;">قفل تسجيل الدخول</h3>
+        <p style="font-size:14px; color:#6b7280;">الرجاء إدخال بيانات حساب الإدارة:</p>
+        <label style="display:block; margin-bottom:5px; font-size:14px;">اسم المستخدم:</label>
+        <input type="text" value="admin" style="width:100%; padding:8px; margin-bottom:15px; border:1px solid #ccc; border-radius:6px;">
+        <label style="display:block; margin-bottom:5px; font-size:14px;">كلمة المرور:</label>
+        <input type="password" value="••••••••" style="width:100%; padding:8px; margin-bottom:20px; border:1px solid #ccc; border-radius:6px;">
+        <div style="display:flex; gap:10px; justify-content:flex-end;">
+            <button id="closeLogin" style="background:#e5e7eb; border:none; padding:8px 16px; border-radius:6px; cursor:pointer;">إلغاء</button>
+            <button id="submitLogin" style="background:#1e3a8a; color:white; border:none; padding:8px 16px; border-radius:6px; cursor:pointer;">دخول</button>
+        </div>
+    </div>
+</div>
+
+<script>
+// كود تشغيل وإظهار النافذة عند الضغط على زر تسجيل الدخول
+document.querySelectorAll('a, button').forEach(el => {
+    if(el.textContent.includes('تسجيل الدخول')) {
+        el.addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('loginModal').style.display = 'flex';
+        });
+    }
+});
+
+// إغلاق النافذة
+document.getElementById('closeLogin').addEventListener('click', () => {
+    document.getElementById('loginModal').style.display = 'none';
+});
+
+// عند الضغط على زر دخول
+document.getElementById('submitLogin').addEventListener('click', () => {
+    alert('تم تسجيل الدخول بنجاح كمسؤول للنظام!');
+    document.getElementById('loginModal').style.display = 'none';
+});
+</script>
+<div id="registration-section" style="background: #f3f4f6; padding: 40px 20px; text-align: right; direction: rtl; font-family: sans-serif;">
+    <div style="max-width: 500px; margin: 0 auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+        <h2 style="color: #1e3a8a; margin-bottom: 20px; text-align: center;">بوابة التقديم الإلكتروني</h2>
+        
+        <form id="admissionForm">
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold;">اسم الطالب الثلاثي:</label>
+                <input type="text" id="studentName" required placeholder="أدخل اسمك الكامل" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box;">
+            </div>
+            
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold;">نسبة الشهادة الثانوية (%):</label>
+                <input type="number" id="studentGrade" min="50" max="100" required placeholder="مثال: 85" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box;">
+            </div>
+            
+            <button type="submit" style="width: 100%; background: #1e3a8a; color: white; padding: 12px; border: none; border-radius: 6px; font-size: 16px; cursor: pointer; font-weight: bold;">إرسال الطلب والمعالجة الآلية</button>
+        </form>
+    </div>
+</div>
+
+<script>
+// ربط أزرار التنقل العلوية بقسم التقديم الجديد
+document.querySelectorAll('a, button').forEach(el => {
+    if(el.textContent.includes('بوابة التقديم') || el.textContent.includes('ابدأ تقديمك')) {
+        el.addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('registration-section').scrollIntoView({ behavior: 'smooth' });
+        });
+    }
+});
+
+// معالجة البيانات عند الضغط على إرسال الطلب
+document.getElementById('admissionForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    let name = document.getElementById('studentName').value;
+    let grade = parseFloat(document.getElementById('studentGrade').value);
+    let status = "";
+    let college = "";
+    
+    // منطق الفرز والمعالجة الذكية (Processing Logic)
+    if (grade >= 85) {
+        status = "مقبول آلياً";
+        college = "كلية تقنية المعلومات";
+    } else if (grade >= 75) {
+        status = "مقبول آلياً";
+        college = "كلية الهندسة";
+    } else {
+        status = "قائمة الانتظار";
+        college = "لم يحدد بعد";
+    }
+    
+    alert(💡 تم استقبال الطلب ومعالجته بنجاح!\nالطالب: ${name}\nالنتيجة: ${status}\nالكلية المستحقة: ${college});
+    
+    // تصفير الخانات بعد الإرسال
+    document.getElementById('studentName').value = "";
+    document.getElementById('studentGrade').value = "";
+});
+</script>
+<script>
+document.getElementById('admissionForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // 1. استقبال البيانات من الخانات
+    let name = document.getElementById('studentName').value;
+    let grade = parseFloat(document.getElementById('studentGrade').value);
+    let status = "";
+    let college = "";
+    let statusColor = "";
+    
+    // 2. منطق الفرز والتدقيق الآلي (Processing Logic)
+    if (grade >= 85) {
+        status = "مقبول آلياً";
+        college = "كلية تقنية المعلومات";
+        statusColor = "#10b981"; // لون أخضر للقبول
+    } else if (grade >= 75) {
+        status = "مقبول آلياً";
+        college = "كلية الهندسة";
+        statusColor = "#10b981"; 
+    } else {
+        status = "قائمة الانتظار";
+        college = "مراجعة إدارية";
+        statusColor = "#f59e0b"; // لون برتقالي للانتظار
+    }
+    
+    // 3. إضافة النتيجة فوراً إلى جدول الفرز والتدقيق في الواجهة
+    let tableBody = document.getElementById('resultsTableBody');
+    if (tableBody) {
+        let newRow = 
+            <tr style="border-bottom: 1px solid #e5e7eb; text-align: center;">
+                <td style="padding: 12px;">${name}</td>
+                <td style="padding: 12px;">${grade}%</td>
+                <td style="padding: 12px; font-weight: bold; color: ${statusColor};">${status}</td>
+                <td style="padding: 12px;">${college}</td>
+                <td style="padding: 12px; color: #10b981;">✓ تمت بنجاح</td>
+            </tr>
+        ;
+        // إضافة السطر الجديد في أعلى الجدول
+        tableBody.insertAdjacentHTML('afterbegin', newRow);
+    }
+    
+    // 4. رسالة تأكيد سريعة
+    alert(✨ تم التدقيق الآلي والفرز الفوري للطالب: ${name});
+    
+    // تصفير خانات الإدخال للتقديم التالي
+    document.getElementById('studentName').value = "";
+    document.getElementById('studentGrade').value = "";
+    
+    // النزول تلقائياً لرؤية النتيجة في الجدول
+    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+});
+</script>
+<script>
+document.getElementById('admissionForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    let name = document.getElementById('studentName').value;
+    let grade = parseFloat(document.getElementById('studentGrade').value);
+    let status = grade >= 85 ? "مقبول آلياً" : "قائمة الانتظار";
+    let college = grade >= 85 ? "كلية تقنية المعلومات" : "مراجعة إدارية";
+    let color = grade >= 85 ? "#10b981" : "#f59e0b";
+    
+    let tableBody = document.getElementById('resultsTableBody');
+    if (tableBody) {
+        let newRow = 
+            <tr style="border-bottom: 1px solid #e5e7eb; text-align: center;">
+                <td style="padding: 12px; font-weight: bold;">${name}</td>
+                <td style="padding: 12px;">${grade}%</td>
+                <td style="padding: 12px; font-weight: bold; color: ${color};">${status}</td>
+                <td style="padding: 12px;">${college}</td>
+                <td style="padding: 12px; color: #10b981;">✓ ناجح</td>
+            </tr>
+        ;
+        tableBody.insertAdjacentHTML('afterbegin', newRow);
+    }
+    
+    alert('✨ تم التدقيق والفرز الآلي بنجاح!');
+    document.getElementById('studentName').value = "";
+    document.getElementById('studentGrade').value = "";
+    
+    // النزول تلقائياً للجدول لرؤية النتيجة فوراً
+    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+});
+</script>

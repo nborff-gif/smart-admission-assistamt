@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول | النظام الأكاديمي الذكي</title>
+    <!-- استدعاء خط كايرو من جوجل لإعطاء مظهر احترافي ومناسب للغة العربية -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #333;
+        }
+
+        .login-container {
+            background-color: #ffffff;
+            padding: 40px 30px;
+            border-radius: 16px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .login-container:hover {
+            transform: translateY(-5px);
+        }
+
+        .logo-area {
+            margin-bottom: 25px;
+        }
+
+        .logo-area .icon {
+            font-size: 50px;
+            color: #203a43;
+            margin-bottom: 10px;
+        }
+
+        .login-container h2 {
+            color: #203a43;
+            font-weight: 700;
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .login-container p {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: right;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #2c5364;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            outline: none;
+            background-color: #f9f9f9;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: #2c5364;
+            background-color: #fff;
+            box-shadow: 0 0 8px rgba(44, 83, 100, 0.2);
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #203a43, #2c5364);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            margin-top: 10px;
+            box-shadow: 0 4px 10px rgba(32, 58, 67, 0.3);
+        }
+
+        .btn-login:hover {
+            background: linear-gradient(135deg, #1c323a, #234250);
+        }
+
+        .footer-text {
+            margin-top: 25px;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .footer-text a {
+            color: #2c5364;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer-text a:hover {
+            text-decoration: underline;
+        }
+
+        /* رسالة الخطأ أو النجاح */
+        #message-box {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 14px;
+            display: none;
+        }
+        .error { background-color: #ffebee; color: #c62828; border: 1px solid #ffcdd2; }
+        .success { background-color: #e8f5e9; color: #2e7d32; border: 1px solid #c8e6c9; }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="logo-area">
+            <!-- أيقونة تعبيرية تمثل الذكاء والتعليم، يمكنك استبدالها بلوجو مشروعك لاحقاً -->
+            <div class="icon">🎓✨</div>
+            <h2>بوابة التقديم الجامعي</h2>
+            <p>النظام الأكاديمي الذكي المطور</p>
+        </div>
+
+        <!-- فورم تسجيل الدخول -->
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="email">البريد الإلكتروني</label>
+                <placeholder></placeholder>
+                <input type="email" id="email" placeholder="example@univ.edu" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">كلمة المرور</label>
+                <input type="password" id="password" placeholder="••••••••" required>
+            </div>
+
+            <div class="form-group">
+                <label for="role">تسجيل الدخول كـ</label>
+                <select id="role" required>
+                    <option value="Student">طالب متقدم</option>
+                    <option value="Staff">موظف مراجعة</option>
+                    <option value="Admin">مدير النظام (Admin)</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn-login">دخول للنظام</button>
+        </form>
+
+        <!-- صندوق التنبيهات (يظهر بالـ JavaScript في حال وجود خطأ) -->
+        <div id="message-box"></div>
+
+        <div class="footer-text">
+            ليس لديك حساب؟ <a href="#">إنشاء حساب جديد</a>
+        </div>
+    </div>
+
+    <!-- كود الجافاسكربت الجاهز لإرسال البيانات للباك-إيند في المستقبل -->
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // منع الصفحة من إعادة التحميل تلقائياً
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const role = document.getElementById('role').value;
+            const msgBox = document.getElementById('message-box');
+
+            // إظهار رسالة تجريبية مؤقتاً (هنا حتربط الـ Fetch مع الـ API بتاع بايثون)
+            msgBox.style.display = "block";
+            msgBox.className = "success";
+            msgBox.innerText = مرحباً بك، جاري تسجيل الدخول كـ ${role}...;
+            
+            console.log("البيانات المرسلة:", { email, password, role });
+            
+            // هنا مستقبلاً بتكتب الـ fetch لـ http://127.0.0.1:8000/login
+        });
+    </script>
+</body>
+</html>
